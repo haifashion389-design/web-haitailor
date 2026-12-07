@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1e1511">
+  <title>Quản trị mẫu và giá | HAI Tailor</title>
+  <link rel="icon" href="/assets/wordmark.png">
+  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="stylesheet" href="/admin.css?v=2">
+  <script type="module" src="/consultation-inbox.js"></script>
+  <script src="/admin.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/admin" aria-label="Trang quản trị HAI Tailor"><span class="brand-mark" aria-hidden="true">H</span><span>HAI <i>Tailor</i></span></a>
+      <a class="button button-outline header-cta" href="#yeu-cau-tu-van">Yêu cầu tư vấn</a>
+      <a class="button button-outline header-cta" href="/">Xem website</a>
+    </div>
+  </header>
+  <main class="shell admin-main" id="noi-dung">
+    <section id="yeu-cau-tu-van" class="consultation-inbox" aria-labelledby="consultation-inbox-title">
+      <div class="panel-heading">
+        <h2 id="consultation-inbox-title">Yêu cầu tư vấn</h2>
+        <button class="button button-outline" id="refresh-consultations" type="button">Tải lại</button>
+      </div>
+      <p id="consultation-status" class="field-note" role="status">Đang tải yêu cầu…</p>
+      <ul id="consultation-list" class="consultation-list"></ul>
+      <div class="consultation-pages">
+        <button id="previous-consultations" class="button button-outline" type="button" hidden>Trang trước</button>
+        <button id="next-consultations" class="button button-outline" type="button" hidden>Trang sau</button>
+      </div>
+    </section>
+    <div class="admin-heading">
+      <div>
+        <p class="eyebrow"><span></span> QUẢN TRỊ DANH MỤC</p>
+        <h1>Mẫu và <em>giá</em></h1>
+        <p class="admin-description">Cập nhật mẫu, đổi ảnh và đặt giá hiển thị trên website.</p>
+      </div>
+      <button class="button button-gold" id="add-product" type="button" disabled>Thêm mẫu</button>
+    </div>
+    <p class="admin-loading" id="load-status" role="status">Đang tải danh mục…</p>
+    <div class="admin-layout" id="admin-layout" hidden>
+      <section class="inventory" aria-labelledby="inventory-title">
+        <div class="panel-heading">
+          <h2 id="inventory-title">Danh sách mẫu</h2>
+          <span id="inventory-count" class="muted"></span>
+        </div>
+        <ul id="inventory-list" class="inventory-list"></ul>
+      </section>
+      <section class="editor" aria-labelledby="editor-title">
+        <div class="panel-heading">
+          <h2 id="editor-title" tabindex="-1">Chỉnh sửa mẫu</h2>
+        </div>
+        <form id="product-form">
+          <div class="form-row">
+            <label for="product-name">Tên mẫu <span aria-hidden="true">*</span></label>
+            <input id="product-name" name="name" required maxlength="80" placeholder="Ví dụ: Veston nam xám than">
+          </div>
+          <div class="form-row two-fields admin-two-fields">
+            <div>
+              <label for="product-category">Nhóm mẫu</label>
+              <select id="product-category" name="category" required></select>
+            </div>
+            <div>
+              <label for="product-price">Giá bán (đ)</label>
+              <input id="product-price" name="price" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" placeholder="Liên hệ báo giá" aria-describedby="price-note">
+            </div>
+          </div>
+          <p class="field-note" id="price-note">Nếu để trống giá, website hiển thị “Liên hệ báo giá”.</p>
+          <div class="form-row">
+            <label for="product-description">Mô tả</label>
+            <textarea id="product-description" name="description" rows="2" maxlength="320" placeholder="Dáng áo, màu sắc hoặc chất liệu"></textarea>
+          </div>
+          <div class="form-row">
+            <label for="product-photo">Ảnh mẫu</label>
+            <div class="photo-row">
+              <img id="photo-preview" src="/assets/vest-nam.webp" alt="Xem trước ảnh mẫu" width="84" height="84">
+              <div class="photo-actions">
+                <input id="product-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-note">
+                <p id="photo-note" class="field-note">JPG, PNG hoặc WebP.</p>
+                <button id="reset-photo" class="text-button" type="button" hidden>Dùng ảnh minh họa</button>
+              </div>
+            </div>
+          </div>
+          <label class="visibility-field"><input type="checkbox" name="visible" checked> Hiển thị mẫu trên website</label>
+          <div class="save-row">
+            <button class="button button-gold" type="submit">Lưu mẫu</button>
+            <p class="form-status" id="save-status" role="status"></p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

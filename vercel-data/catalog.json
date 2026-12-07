@@ -1,0 +1,24 @@
+[
+  {
+    "id": "a55ae504-9ca9-4b73-9012-6ca41cbc1602",
+    "category": "vest-nam",
+    "name": "vest",
+    "description": "",
+    "price": null,
+    "visible": 1,
+    "revision": 1,
+    "created_at": 1796558177219,
+    "image_key": null
+  },
+  {
+    "id": "quan-tay",
+    "category": "quan-tay",
+    "name": "Quần tây nam",
+    "description": "Ống đứng, ly trước gọn gàng.",
+    "price": null,
+    "visible": 1,
+    "revision": 1,
+    "created_at": 0,
+    "image_key": null
+  }
+]
