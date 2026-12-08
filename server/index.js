@@ -93,14 +93,12 @@ function renderCard(product) {
   const label = escapeHtml(product.name);
   const price = product.price === null ? 'Liên hệ báo giá' : priceFormatter.format(product.price);
   const imageAlt = escapeHtml(product.imageAlt ?? product.name);
-  const consultation = `href="#tu-van" data-product="${product.id}"${product.category === 'dong-phuc' ? ' data-service="dong-phuc"' : ''}`;
+  const shortcut = product.category === 'dong-phuc' ? ' data-service="dong-phuc"' : '';
   return `<article class="product" data-category="${product.category}">
-    <a ${consultation} aria-label="Tư vấn mẫu ${label}">
-      <img src="${imageUrl(product)}" alt="${imageAlt}" width="500" height="500" loading="lazy">
-    </a>
+    <img src="${imageUrl(product)}" alt="${imageAlt}" width="500" height="500" loading="lazy">
     <div class="product-info"><h3>${label}</h3>${product.description ? `<p>${escapeHtml(product.description)}</p>` : ''}
       <p class="product-price">${price}</p>
-      <a ${consultation} class="product-cta">Tư vấn mẫu này<span class="sr-only"> ${label}</span></a>
+      <a href="#tu-van" class="product-cta" data-product="${product.id}"${shortcut}>Tư vấn mẫu này<span class="sr-only"> ${label}</span></a>
     </div>
   </article>`;
 }

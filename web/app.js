@@ -32,7 +32,6 @@ const customer = form.elements.namedItem('customer');
 const service = form.elements.namedItem('service');
 const productField = form.elements.namedItem('product');
 const consultTitle = document.querySelector('#consult-title');
-const consultSection = document.querySelector('#tu-van');
 const submitButton = form.querySelector('button[type="submit"]');
 const deleteButton = document.querySelector('#delete-request');
 const status = document.querySelector('#form-status');
@@ -77,13 +76,10 @@ document.querySelectorAll('a[data-product], a[data-switch-service]').forEach((li
   link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-    event.preventDefault();
     if (link.dataset.product) productField.value = link.dataset.product;
     if (link.dataset.service) service.value = link.dataset.service;
     status.textContent = '';
-    if (location.hash !== '#tu-van') history.pushState(null, '', '#tu-van');
     consultTitle.focus({ preventScroll: true });
-    consultSection.scrollIntoView();
   });
 });
 
