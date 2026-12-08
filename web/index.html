@@ -9,8 +9,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>HAI Tailor | Veston & May đo 24h</title>
   <link rel="icon" href="assets/wordmark.png">
-  <link rel="stylesheet" href="/style.css?v=5">
-  <script src="/app.js?v=3" defer></script>
+  <link rel="stylesheet" href="/style.css?v=6">
+  <script src="/app.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#noi-dung">Đến nội dung</a>
@@ -134,6 +134,26 @@
       </div>
     </section>
   </main>
+
+  <dialog class="product-detail" id="product-detail" aria-labelledby="product-detail-title">
+    <div class="product-detail-header">
+      <h2 id="product-detail-title"></h2>
+      <button class="button button-outline" id="product-detail-close" type="button" autofocus>Đóng</button>
+    </div>
+    <div class="product-detail-grid">
+      <div>
+        <div class="product-detail-viewport" id="product-detail-viewport" role="region" aria-label="Ảnh sản phẩm" tabindex="-1">
+          <img id="product-detail-photo" alt="" width="500" height="500">
+        </div>
+        <button class="button button-outline" id="product-detail-zoom" type="button" aria-controls="product-detail-viewport" aria-pressed="false">Phóng to ảnh</button>
+      </div>
+      <div class="product-detail-copy">
+        <p id="product-detail-description"></p>
+        <p id="product-detail-price"></p>
+        <a href="#tu-van" class="button button-gold" id="product-detail-consult">Tư vấn mẫu này</a>
+      </div>
+    </div>
+  </dialog>
 
   <footer id="lien-he">
     <div class="shell footer-inner">

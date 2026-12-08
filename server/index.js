@@ -95,7 +95,9 @@ function renderCard(product) {
   const imageAlt = escapeHtml(product.imageAlt ?? product.name);
   const shortcut = product.category === 'dong-phuc' ? ' data-service="dong-phuc"' : '';
   return `<article class="product" data-category="${product.category}">
-    <img src="${imageUrl(product)}" alt="${imageAlt}" width="500" height="500" loading="lazy">
+    <button class="product-open" type="button" aria-haspopup="dialog" aria-label="Xem chi tiết mẫu ${label}">
+      <img src="${imageUrl(product)}" alt="${imageAlt}" width="500" height="500" loading="lazy">
+    </button>
     <div class="product-info"><h3>${label}</h3>${product.description ? `<p>${escapeHtml(product.description)}</p>` : ''}
       <p class="product-price">${price}</p>
       <a href="#tu-van" class="product-cta" data-product="${product.id}"${shortcut}>Tư vấn mẫu này<span class="sr-only"> ${label}</span></a>

@@ -83,6 +83,55 @@ document.querySelectorAll('a[data-product], a[data-switch-service]').forEach((li
   });
 });
 
+const detail = document.querySelector('#product-detail');
+const detailTitle = document.querySelector('#product-detail-title');
+const detailPhoto = document.querySelector('#product-detail-photo');
+const detailDescription = document.querySelector('#product-detail-description');
+const detailPrice = document.querySelector('#product-detail-price');
+const detailViewport = document.querySelector('#product-detail-viewport');
+const detailZoom = document.querySelector('#product-detail-zoom');
+let detailProduct;
+
+function setDetailZoom(zoomed) {
+  detailViewport.classList.toggle('is-zoomed', zoomed);
+  detailViewport.tabIndex = zoomed ? 0 : -1;
+  detailZoom.setAttribute('aria-pressed', String(zoomed));
+  detailZoom.textContent = zoomed ? 'Thu nhỏ ảnh' : 'Phóng to ảnh';
+  detailViewport.scrollLeft = zoomed ? (detailViewport.scrollWidth - detailViewport.clientWidth) / 2 : 0;
+  detailViewport.scrollTop = zoomed ? (detailViewport.scrollHeight - detailViewport.clientHeight) / 2 : 0;
+}
+
+for (const card of products) {
+  const open = card.querySelector('.product-open');
+  const image = open.querySelector('img');
+  open.addEventListener('click', () => {
+    detailProduct = card.querySelector('.product-cta');
+    detailTitle.textContent = card.querySelector('h3').textContent;
+    detailDescription.textContent = card.querySelector('.product-info > p:not(.product-price)')?.textContent ?? '';
+    detailDescription.hidden = !detailDescription.textContent;
+    detailPrice.textContent = card.querySelector('.product-price').textContent;
+    detailPhoto.alt = image.alt;
+    detailPhoto.src = image.currentSrc || image.src;
+    setDetailZoom(false);
+    detail.showModal();
+    detail.scrollTop = 0;
+  });
+}
+
+document.querySelector('#product-detail-close').addEventListener('click', () => detail.close());
+detailZoom.addEventListener('click', () => setDetailZoom(!detailViewport.classList.contains('is-zoomed')));
+document.querySelector('#product-detail-consult').addEventListener('click', (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  detail.close();
+  productField.value = detailProduct.dataset.product;
+  if (detailProduct.dataset.service) service.value = detailProduct.dataset.service;
+  status.textContent = '';
+  if (location.hash !== '#tu-van') history.pushState(null, '', '#tu-van');
+  consultTitle.focus({ preventScroll: true });
+  document.querySelector('#tu-van').scrollIntoView();
+});
+
 form.addEventListener('input', (event) => {
   if (event.target === customer || event.target === phone) event.target.setCustomValidity('');
   status.textContent = '';
