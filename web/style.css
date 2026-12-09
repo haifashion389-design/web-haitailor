@@ -166,21 +166,18 @@ footer { background: var(--deep); border-top: 1px solid var(--faint-line); }
 .zalo-contact {
   display: grid;
   place-items: center;
+  width: 3.5rem;
   height: 3.5rem;
+  border-radius: 50%;
   box-shadow: 0 .25rem 1rem #0006;
 }
 .call-contact {
-  padding-inline: 1rem;
-  border-radius: 2rem;
   background: var(--gold);
   color: var(--deep);
-  font-weight: 750;
 }
 .call-contact:hover { background: var(--light-gold); }
 .zalo-contact {
-  width: 3.5rem;
   border: 1px solid #a9ccff;
-  border-radius: 50%;
   background: #0068ff;
 }
 .zalo-contact:hover { background: #0056d2; }
