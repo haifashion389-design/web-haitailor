@@ -4,6 +4,7 @@ const mimeTypes = {
   css: 'text/css; charset=utf-8',
   html: 'text/html; charset=utf-8',
   js: 'text/javascript; charset=utf-8',
+  jpg: 'image/jpeg',
   png: 'image/png',
   webp: 'image/webp',
   woff: 'font/woff',
