@@ -91,6 +91,7 @@ h2 { font-size: clamp(2.25rem, 4.2vw, 3.9rem); letter-spacing: -.034em; }
 .product-open { display: block; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 .product-open:hover img { filter: brightness(1.08); }
 .product img { width: 100%; aspect-ratio: 1 / 1.02; height: auto; object-fit: cover; background: #4a3527; }
+.product img.product-photo-contain { object-fit: contain; background: #e8e8e8; }
 .product-info { display: flex; flex-direction: column; flex: 1; padding: 1.05rem .9rem .65rem; }
 .product h3 { color: var(--ink); font-size: clamp(1.3rem, 1.9vw, 1.68rem); }
 .product p { color: var(--muted); font-size: .875rem; margin: .4rem 0 .7rem; }

@@ -9,11 +9,19 @@ const categories = [
 const starterProducts = [
   { id: 'vest-nu', name: 'Veston nữ', description: 'Dáng ôm nhẹ, dễ phối đồ.', imageAlt: 'Veston nữ dáng ôm nhẹ, màu nâu camel' },
   { id: 'so-mi', name: 'Sơ mi', description: 'Cổ Đức, tùy chọn tay dài hoặc tay ngắn.', imageAlt: 'Sơ mi trắng cổ Đức gấp gọn trên nền nâu' },
+  {
+    id: 'so-mi-trang-pc-usa-6131-1',
+    category: 'so-mi',
+    name: 'Sơ mi trắng PC USA 6131/1',
+    description: 'Sơ mi trắng tay dài. Vải 65% polyester, 35% cotton, khổ 145–147 cm.',
+    image: '/assets/so-mi-trang-pc-usa-6131-1.png',
+    imageAlt: 'Sơ mi trắng tay dài PC USA 6131/1 với ảnh cận cổ áo, cổ tay và mẫu vải',
+  },
   { id: 'quan-tay', name: 'Quần tây', description: 'Ống đứng, ly trước gọn gàng.', imageAlt: 'Quần tây xám than có ly trước, ống đứng' },
   { id: 'dong-phuc', name: 'Đồng phục công sở', description: 'Veston và sơ mi cho đội ngũ.', imageAlt: 'Đồng phục công sở nam nữ gồm veston xanh navy và sơ mi trắng' },
 ].map((product) => ({
   ...product,
-  category: product.id,
+  category: product.category ?? product.id,
   price: null,
   visible: 1,
   image_key: null,
@@ -70,10 +78,14 @@ function escapeHtml(value) {
   })[char]);
 }
 
+function defaultImageUrl(product) {
+  return starterById.get(product.id)?.image ?? categoryById.get(product.category).image;
+}
+
 function imageUrl(product) {
   return product.image_key
     ? `/mau-anh/${product.id}?v=${product.revision}`
-    : categoryById.get(product.category).image;
+    : defaultImageUrl(product);
 }
 
 async function allProducts(db) {
@@ -93,10 +105,12 @@ function renderCard(product) {
   const label = escapeHtml(product.name);
   const price = product.price === null ? 'Liên hệ báo giá' : priceFormatter.format(product.price);
   const imageAlt = escapeHtml(product.imageAlt ?? product.name);
+  const image = imageUrl(product);
+  const fitImage = image === starterById.get(product.id)?.image ? ' class="product-photo-contain"' : '';
   const shortcut = product.category === 'dong-phuc' ? ' data-service="dong-phuc"' : '';
   return `<article class="product" data-category="${product.category}">
     <button class="product-open" type="button" aria-haspopup="dialog" aria-label="Xem chi tiết mẫu ${label}">
-      <img src="${imageUrl(product)}" alt="${imageAlt}" width="500" height="500" loading="lazy">
+      <img src="${image}" alt="${imageAlt}" width="500" height="500" loading="lazy"${fitImage}>
     </button>
     <div class="product-info"><h3>${label}</h3>${product.description ? `<p>${escapeHtml(product.description)}</p>` : ''}
       <p class="product-price">${price}</p>
@@ -246,7 +260,7 @@ async function catalogImage(request, env, id) {
     const photo = await env.BUCKET.get(product.image_key);
     if (photo) return response(photo.body, 'image/jpeg');
   }
-  return assetResponse(assets[categoryById.get(product.category).image]);
+  return assetResponse(assets[defaultImageUrl(product)]);
 }
 
 export default {
