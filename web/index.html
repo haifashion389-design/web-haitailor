@@ -9,8 +9,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>HAI Tailor | Veston & May đo 24h</title>
   <link rel="icon" href="assets/wordmark.png">
-  <link rel="stylesheet" href="/style.css?v=7">
-  <script src="/app.js?v=5" defer></script>
+  <link rel="stylesheet" href="/style.css?v=8">
+  <script src="/app.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#noi-dung">Đến nội dung</a>
@@ -75,7 +75,7 @@
           <p class="eyebrow"><span></span> DỊCH VỤ LẤY NHANH</p>
           <h2 id="fast-title">May đo lấy nhanh <em>24h</em></h2>
           <p>Bạn cần trang phục cho một dịp sắp tới? Cho tiệm biết mẫu và giờ cần nhận để xác nhận lịch may.</p>
-          <a class="button button-gold" href="#tu-van" data-service="may-nhanh" data-switch-service>Chọn may đo 24h</a>
+          <a class="button button-gold" href="#tu-van" data-consult-service="May đo lấy nhanh 24h">Chọn may đo 24h</a>
         </div>
       </div>
     </section>
@@ -85,52 +85,22 @@
         <div class="consult-intro">
           <p class="eyebrow"><span></span> TƯ VẤN MAY ĐO</p>
           <h2 id="consult-title" tabindex="-1">Bạn cần <em>trang phục gì?</em></h2>
-          <p>Chọn dịch vụ và ghi thêm mẫu, số lượng hoặc ngày cần nhận để chuẩn bị yêu cầu tư vấn.</p>
+          <p>Nhắn HAI Tailor qua Zalo để hỏi về mẫu, giá và thời gian nhận đồ.</p>
           <div class="consult-address">
             <p class="eyebrow">GHÉ CỬA HÀNG</p>
             <address>182B Nguyễn Tri Phương, phường Vườn Lài, TP.HCM</address>
           </div>
         </div>
-        <form id="consult-form" class="consult-form" aria-describedby="privacy-note">
-          <div class="form-row">
-            <label for="service">Dịch vụ <span aria-hidden="true">*</span></label>
-            <select id="service" name="service" required>
-              <option value="">Chọn dịch vụ</option>
-              <option value="may-do">May theo số đo</option>
-              <option value="may-nhanh">May đo lấy nhanh 24h</option>
-              <option value="may-san">Mua đồ may sẵn</option>
-              <option value="dong-phuc">Đồng phục công sở</option>
-            </select>
+        <div class="consult-contact">
+          <h3>Nhắn Zalo cho HAI Tailor</h3>
+          <p class="consult-phone">0903 535 138</p>
+          <p class="consult-message" id="consult-message" hidden></p>
+          <div class="consult-actions">
+            <a class="button button-gold" href="https://zalo.me/0903535138" target="_blank" rel="noopener noreferrer">Mở Zalo tư vấn</a>
+            <button class="button button-outline" id="consult-copy" type="button" hidden>Sao chép tin nhắn</button>
           </div>
-          <div class="form-row">
-            <label for="product">Mẫu quan tâm</label>
-            <select id="product" name="product">
-              <option value="">Chọn mẫu (nếu có)</option>
-              <!-- catalog-options -->
-            </select>
-          </div>
-          <div class="form-row two-fields">
-            <div>
-              <label for="customer">Họ và tên <span aria-hidden="true">*</span></label>
-              <input id="customer" name="customer" type="text" autocomplete="name" maxlength="100" placeholder="Tên của bạn" required>
-            </div>
-            <div>
-              <label for="phone">Số điện thoại <span aria-hidden="true">*</span></label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="Số để liên hệ" required>
-            </div>
-          </div>
-          <div class="form-row">
-            <label for="notes">Nội dung tư vấn</label>
-            <textarea id="notes" name="notes" rows="3" maxlength="1000" placeholder="Tôi muốn may một bộ veston nam và nhận vào chiều mai."></textarea>
-          </div>
-          <p class="privacy-note" id="privacy-note"><span class="lock" aria-hidden="true"></span>HAI Tailor dùng thông tin bạn điền để liên hệ và tư vấn về yêu cầu này.</p>
-          <noscript><p>Hãy bật JavaScript để gửi yêu cầu tư vấn.</p></noscript>
-          <div class="form-actions">
-            <button class="button button-gold" type="submit" disabled>Gửi yêu cầu tư vấn</button>
-            <button class="button button-outline" id="delete-request" type="button" hidden>Xóa bản nháp</button>
-          </div>
-          <p class="form-status" id="form-status" role="status"></p>
-        </form>
+          <p class="form-status" id="consult-status" role="status"></p>
+        </div>
       </div>
     </section>
   </main>

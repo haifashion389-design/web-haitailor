@@ -15,9 +15,9 @@ Triển khai lại, sau đó mở `/admin` và đăng nhập bằng tên `admin`
 
 ## Yêu cầu tư vấn
 
-Hai biến quản trị và cơ sở dữ liệu ở trên cũng bật chức năng tiếp nhận yêu cầu. Xem các yêu cầu tại `/admin#yeu-cau-tu-van`.
+Mục tư vấn trên website mở cuộc trò chuyện với HAI Tailor qua [Zalo 0903 535 138](https://zalo.me/0903535138). Các yêu cầu đã gửi từ biểu mẫu trước đây vẫn xem được tại `/admin#yeu-cau-tu-van` khi cơ sở dữ liệu và quyền quản trị đã được cấu hình.
 
-Để nhận bản sao qua email, xác minh tên miền gửi trong [Resend](https://resend.com/docs/dashboard/domains/introduction) và đặt các biến Production dưới đây trên Vercel.
+Để gửi lại bản sao email của yêu cầu đã lưu, xác minh tên miền gửi trong [Resend](https://resend.com/docs/dashboard/domains/introduction) và đặt các biến Production dưới đây trên Vercel.
 
 | Biến | Giá trị |
 | --- | --- |
@@ -25,4 +25,4 @@ Hai biến quản trị và cơ sở dữ liệu ở trên cũng bật chức n�
 | `CONSULTATION_EMAIL_FROM` | Địa chỉ gửi thuộc tên miền đã xác minh |
 | `CONSULTATION_EMAIL_TO` | Địa chỉ nhận thông báo của cửa hàng |
 
-Mỗi yêu cầu được lưu vào trang quản trị trước khi gửi bản sao qua email. Nếu dịch vụ email không nhận yêu cầu gửi, bấm **Gửi lại email** cạnh yêu cầu đã lưu. Bản phát triển trên máy mô phỏng gửi email bằng dữ liệu thử.
+Bấm **Gửi lại email** cạnh yêu cầu đã lưu để gửi bản sao. Bản phát triển trên máy mô phỏng gửi email bằng dữ liệu thử.

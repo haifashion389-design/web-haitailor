@@ -147,30 +147,22 @@ function renderCard(product) {
   const imageAlt = escapeHtml(product.imageAlt ?? product.name);
   const image = imageUrl(product);
   const fitImage = image === starterById.get(product.id)?.image ? ' class="product-photo-contain"' : '';
-  const shortcut = product.category === 'dong-phuc' ? ' data-service="dong-phuc"' : '';
   return `<article class="product" data-category="${product.category}">
     <button class="product-open" type="button" aria-haspopup="dialog" aria-label="Xem chi tiết mẫu ${label}">
       <img src="${image}" alt="${imageAlt}" width="500" height="500" loading="lazy"${fitImage}>
     </button>
     <div class="product-info"><h3>${label}</h3>${product.description ? `<p>${escapeHtml(product.description)}</p>` : ''}
       <p class="product-price">${price}</p>
-      <a href="#tu-van" class="product-cta" data-product="${product.id}"${shortcut}>Tư vấn mẫu này<span class="sr-only"> ${label}</span></a>
+      <a href="#tu-van" class="product-cta" data-product="${product.id}">Tư vấn mẫu này<span class="sr-only"> ${label}</span></a>
     </div>
   </article>`;
 }
 
-function renderOption(product) {
-  const previousName = starterById.get(product.id)?.name;
-  const legacy = previousName ? ` data-legacy-name="${escapeHtml(previousName)}"` : '';
-  return `<option value="${product.id}"${legacy}>${escapeHtml(product.name)}</option>`;
-}
-
 async function storefront(request, env) {
   const products = (await allProducts(env.DB)).filter((product) => product.visible);
-  const cards = products.length ? products.map(renderCard).join('\n') : '<p class="catalog-empty">Hiện chưa có mẫu hiển thị. Bạn vẫn có thể chọn dịch vụ để tư vấn.</p>';
+  const cards = products.length ? products.map(renderCard).join('\n') : '<p class="catalog-empty">Hiện chưa có mẫu hiển thị. Bạn có thể nhắn Zalo để được tư vấn.</p>';
   const page = assets['/index.html'].content
     .replace('<!-- catalog-cards -->', () => cards)
-    .replace('<!-- catalog-options -->', () => products.map(renderOption).join('\n'))
     .replace('<!-- catalog-admin-link -->', isAdmin(request, env) ? '<a class="footer-admin" href="/admin">Quản trị mẫu và giá</a>' : '');
   return response(page, 'text/html; charset=utf-8');
 }
