@@ -9,7 +9,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>HAI Tailor | Veston & May đo 24h</title>
   <link rel="icon" href="assets/wordmark.png">
-  <link rel="stylesheet" href="/style.css?v=8">
+  <link rel="stylesheet" href="/style.css?v=9">
   <script src="/app.js?v=6" defer></script>
 </head>
 <body>
@@ -85,18 +85,19 @@
         <div class="consult-intro">
           <p class="eyebrow"><span></span> TƯ VẤN MAY ĐO</p>
           <h2 id="consult-title" tabindex="-1">Bạn cần <em>trang phục gì?</em></h2>
-          <p>Nhắn HAI Tailor qua Zalo để hỏi về mẫu, giá và thời gian nhận đồ.</p>
+          <p>Gọi điện hoặc nhắn Zalo cho HAI Tailor để hỏi về mẫu, giá và thời gian nhận đồ.</p>
           <div class="consult-address">
             <p class="eyebrow">GHÉ CỬA HÀNG</p>
             <address>182B Nguyễn Tri Phương, phường Vườn Lài, TP.HCM</address>
           </div>
         </div>
         <div class="consult-contact">
-          <h3>Nhắn Zalo cho HAI Tailor</h3>
+          <h3>Liên hệ HAI Tailor</h3>
           <p class="consult-phone">0903 535 138</p>
           <p class="consult-message" id="consult-message" hidden></p>
           <div class="consult-actions">
             <a class="button button-gold" href="https://zalo.me/0903535138" target="_blank" rel="noopener noreferrer">Mở Zalo tư vấn</a>
+            <a class="button button-outline" href="tel:0903535138">Gọi điện</a>
             <button class="button button-outline" id="consult-copy" type="button" hidden>Sao chép tin nhắn</button>
           </div>
           <p class="form-status" id="consult-status" role="status"></p>
@@ -133,9 +134,12 @@
       <!-- catalog-admin-link -->
     </div>
   </footer>
-  <a class="zalo-contact" href="https://zalo.me/0903535138"
-    target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo cho HAI Tailor qua số 0903535138">
-    <span aria-hidden="true">Zalo</span>
-  </a>
+  <div class="floating-contacts">
+    <a class="call-contact" href="tel:0903535138" aria-label="Gọi điện cho HAI Tailor qua số 0903535138">Gọi điện</a>
+    <a class="zalo-contact" href="https://zalo.me/0903535138"
+      target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo cho HAI Tailor qua số 0903535138">
+      <span aria-hidden="true">Zalo</span>
+    </a>
+  </div>
 </body>
 </html>
